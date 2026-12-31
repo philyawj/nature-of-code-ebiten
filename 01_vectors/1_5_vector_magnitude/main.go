@@ -49,8 +49,9 @@ func (g *game) Update() error {
 func (g *game) Draw(screen *ebiten.Image) {
 	screen.Fill(color.White)
 
-	vector.StrokeLine(screen, g.centerVec.X, g.centerVec.Y, g.centerVec.X+g.subVec.X, g.centerVec.Y+g.subVec.Y, 2, color.Black, true)
-	vector.DrawFilledRect(screen, 10, 10, g.mag, 10, color.Black, false)
+	vector.StrokeLine(screen, g.centerVec.X, g.centerVec.Y, g.centerVec.X+g.subVec.X, g.centerVec.Y+g.subVec.Y, 1, color.Black, true)
+	vector.FillRect(screen, 10, 10, g.mag, 10, color.Black, false)
+	vector.StrokeRect(screen, 10, 10, g.mag, 10, 1, color.Black, true)
 }
 
 func (g *game) Layout(outsideWidth, outsideHeight int) (int, int) {

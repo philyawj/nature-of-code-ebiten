@@ -47,7 +47,7 @@ func (g *game) Update() error {
 
 func (g *game) Draw(screen *ebiten.Image) {
 	screen.Fill(color.White)
-	vector.DrawFilledCircle(screen, float32(g.x), float32(g.y), 24, color.RGBA{127, 127, 127, 255}, true)
+	vector.FillCircle(screen, float32(g.x), float32(g.y), 24, color.RGBA{127, 127, 127, 255}, true)
 	vector.StrokeCircle(screen, float32(g.x), float32(g.y), 24, 2, color.Black, true)
 }
 

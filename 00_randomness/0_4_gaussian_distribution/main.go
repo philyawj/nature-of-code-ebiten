@@ -33,7 +33,7 @@ func newGame() *game {
 
 func (g *game) Update() error {
 	x := float32(p5math.RandomGaussian(mean, stddev))
-	vector.DrawFilledCircle(g.trailImage, x, 120, 8, color.RGBA{0, 0, 0, 10}, true)
+	vector.FillCircle(g.trailImage, x, 120, 8, color.RGBA{0, 0, 0, 10}, true)
 	return nil
 }
 

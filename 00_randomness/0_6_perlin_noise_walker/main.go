@@ -54,7 +54,7 @@ func newGame() *game {
 
 func (g *game) Update() error {
 	g.walker.step()
-	vector.DrawFilledCircle(g.trailImage, float32(g.walker.x), float32(g.walker.y), 24, color.RGBA{127, 127, 127, 255}, true)
+	vector.FillCircle(g.trailImage, float32(g.walker.x), float32(g.walker.y), 24, color.RGBA{127, 127, 127, 255}, true)
 	vector.StrokeCircle(g.trailImage, float32(g.walker.x), float32(g.walker.y), 24, 2, color.Black, true)
 	return nil
 }
