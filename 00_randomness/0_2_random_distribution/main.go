@@ -42,7 +42,7 @@ func (g *game) Draw(screen *ebiten.Image) {
 		barHeight := float32(g.barCounts[x])
 		rectX := float32(x) * barWidth
 		rectY := float32(screenHeight) - barHeight
-		rectWidth := barWidth
+		rectWidth := barWidth - 1
 		rectHeight := barHeight
 
 		vector.FillRect(screen, rectX, rectY, rectWidth, rectHeight, color.RGBA{127, 127, 127, 255}, false)
