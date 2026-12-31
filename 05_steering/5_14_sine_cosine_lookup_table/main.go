@@ -4,6 +4,10 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on the Processing sine/cosine lookup table at http://wiki.processing.org/index.php/Sin/Cos_look-up_table
+// Archived at http://web.archive.org/web/20130510100827/http://wiki.processing.org/w/Sin/Cos_look-up_table
+// Ported to p5.js by Miká Kruschel (https://editor.p5js.org/mikakruschel/sketches/Ag6QMqDE).
+
 package main
 
 import (
