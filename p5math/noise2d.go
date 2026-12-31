@@ -10,7 +10,7 @@ import (
 	"math/rand"
 )
 
-// NoiseField supplies a fresh random lattice for each noiseSeed() in the flow field.
+// NoiseField holds the random values that neighboring noise samples share.
 type NoiseField [4096]float64
 
 func NewNoiseField() *NoiseField {
@@ -21,15 +21,17 @@ func NewNoiseField() *NoiseField {
 	return field
 }
 
-// Sample approximates p5's noise(x, y) for nonnegative coordinates.
-// Blend neighboring values with cosine interpolation over four octaves.
+// Sample blends neighboring values with cosine interpolation over four octaves.
 func (f *NoiseField) Sample(x, y float64) float64 {
+	// Like p5.js, mirror negative coordinates across each axis.
+	x, y = math.Abs(x), math.Abs(y)
 	sum, amplitude := 0.0, 0.5
 	for range 4 {
-		i := int(x) + 16*int(y)
+		// p5.js offsets each row by 16 and wraps at 4096 entries.
+		i := (int(x) + 16*int(y)) & (len(f) - 1)
 		u := (1 - math.Cos((x-math.Floor(x))*math.Pi)) / 2
 		v := (1 - math.Cos((y-math.Floor(y))*math.Pi)) / 2
-		top := linearInterpolate(f[i%len(f)], f[(i+1)%len(f)], u)
+		top := linearInterpolate(f[i], f[(i+1)%len(f)], u)
 		bottom := linearInterpolate(f[(i+16)%len(f)], f[(i+17)%len(f)], u)
 		sum += amplitude * linearInterpolate(top, bottom, v)
 		amplitude *= 0.5
