@@ -39,13 +39,14 @@ func Mono(screen *ebiten.Image, line string, x, y, size float64) {
 	face := &text.GoTextFace{Source: source, Size: size}
 	width := 0.6 * size
 	for _, c := range line {
-		advance := text.Advance(string(c), face)
+		glyph := string(c)
+		advance := text.AdvanceAt(glyph, len(glyph), face)
 		scale := min(1, width/advance)
 		options := &text.DrawOptions{}
 		options.GeoM.Scale(scale, 1)
 		options.GeoM.Translate(x+(width-advance*scale)/2, y-face.Metrics().HAscent)
 		options.ColorScale.SetWithColor(color.Black)
-		text.Draw(screen, string(c), face, options)
+		text.Draw(screen, glyph, face, options)
 		x += width
 	}
 }
@@ -54,5 +55,5 @@ func Mono(screen *ebiten.Image, line string, x, y, size float64) {
 func Center(screen *ebiten.Image, line string, x, y, size float64, ink color.Color) {
 	face := &text.GoTextFace{Source: source, Size: size}
 	m := face.Metrics()
-	Draw(screen, line, x-text.Advance(line, face)/2, y+(m.HAscent-m.HDescent)/2, size, ink)
+	Draw(screen, line, x-text.AdvanceAt(line, len(line), face)/2, y+(m.HAscent-m.HDescent)/2, size, ink)
 }
