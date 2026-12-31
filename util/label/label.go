@@ -36,8 +36,23 @@ func Draw(screen *ebiten.Image, line string, x, y, size float64, ink color.Color
 
 // Mono gives each character a fixed advance for aligned rows of symbols.
 func Mono(screen *ebiten.Image, line string, x, y, size float64) {
+	face := &text.GoTextFace{Source: source, Size: size}
+	width := 0.6 * size
 	for _, c := range line {
-		Draw(screen, string(c), x, y, size, color.Black)
-		x += 0.6 * size
+		advance := text.Advance(string(c), face)
+		scale := min(1, width/advance)
+		options := &text.DrawOptions{}
+		options.GeoM.Scale(scale, 1)
+		options.GeoM.Translate(x+(width-advance*scale)/2, y-face.Metrics().HAscent)
+		options.ColorScale.SetWithColor(color.Black)
+		text.Draw(screen, string(c), face, options)
+		x += width
 	}
+}
+
+// Center draws one line centered on (x, y).
+func Center(screen *ebiten.Image, line string, x, y, size float64, ink color.Color) {
+	face := &text.GoTextFace{Source: source, Size: size}
+	m := face.Metrics()
+	Draw(screen, line, x-text.Advance(line, face)/2, y+(m.HAscent-m.HDescent)/2, size, ink)
 }
