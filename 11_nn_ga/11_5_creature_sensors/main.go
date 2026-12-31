@@ -33,6 +33,7 @@ type sensor struct {
 
 func (s *sensor) sense(position *p5math.Vector, treat food) {
 	tip := p5math.AddVectors(position, s.offset)
+	// A tip at the center reads 1. At the edge of the food it reads 0.
 	distance := tip.Dist(treat.position)
 	s.value = max(0, 1-distance/treat.radius)
 }
@@ -53,6 +54,7 @@ func newCreature() *creature {
 	}
 	return c
 }
+
 func (c *creature) show(screen *ebiten.Image) {
 	p := c.position
 	for _, s := range c.sensors {

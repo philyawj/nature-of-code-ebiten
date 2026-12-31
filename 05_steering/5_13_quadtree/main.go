@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// See also The Coding Train’s quadtree at https://github.com/CodingTrain/QuadTree.
+
 package main
 
 import (
@@ -27,6 +29,7 @@ type rectangle struct{ x, y, halfWidth, halfHeight float32 }
 func (r rectangle) contains(p point) bool {
 	return p.x >= r.x-r.halfWidth && p.x < r.x+r.halfWidth && p.y >= r.y-r.halfHeight && p.y < r.y+r.halfHeight
 }
+
 func (r rectangle) intersects(other rectangle) bool {
 	return r.x-r.halfWidth <= other.x+other.halfWidth && r.x+r.halfWidth >= other.x-other.halfWidth &&
 		r.y-r.halfHeight <= other.y+other.halfHeight && r.y+r.halfHeight >= other.y-other.halfHeight
@@ -49,6 +52,7 @@ func (q *quadTree) subdivide() {
 		}
 	}
 }
+
 func (q *quadTree) insert(p point) bool {
 	if !q.boundary.contains(p) {
 		return false
@@ -67,6 +71,7 @@ func (q *quadTree) insert(p point) bool {
 	}
 	return false
 }
+
 func (q *quadTree) query(area rectangle, found []point) []point {
 	if !q.boundary.intersects(area) {
 		return found
@@ -81,6 +86,7 @@ func (q *quadTree) query(area rectangle, found []point) []point {
 	}
 	return found
 }
+
 func (q *quadTree) show(screen *ebiten.Image) {
 	r := q.boundary
 	vector.StrokeRect(screen, r.x-r.halfWidth, r.y-r.halfHeight, 2*r.halfWidth, 2*r.halfHeight, 1, color.Black, true)

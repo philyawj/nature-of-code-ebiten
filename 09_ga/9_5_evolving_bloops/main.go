@@ -31,10 +31,17 @@ type bloop struct {
 
 func newBloop(position *p5math.Vector, gene float32) *bloop {
 	// One gene creates a trade-off between size and speed.
-	return &bloop{position: position, gene: gene, health: 200,
-		radius: 25 * gene, maxSpeed: 15 * (1 - gene),
-		xoff: rand.Float64() * 1000, yoff: rand.Float64() * 1000}
+	return &bloop{
+		position: position,
+		gene:     gene,
+		health:   200,
+		radius:   25 * gene,
+		maxSpeed: 15 * (1 - gene),
+		xoff:     rand.Float64() * 1000,
+		yoff:     rand.Float64() * 1000,
+	}
 }
+
 func (b *bloop) update() {
 	vx := (2*float32(p5math.Noise(b.xoff)) - 1) * b.maxSpeed
 	vy := (2*float32(p5math.Noise(b.yoff)) - 1) * b.maxSpeed
@@ -43,6 +50,7 @@ func (b *bloop) update() {
 	b.position.Add(p5math.NewVector(vx, vy))
 	b.health -= 0.2
 }
+
 func (b *bloop) borders() {
 	p, r := b.position, b.radius
 	if p.X < -r {
@@ -59,6 +67,7 @@ func (b *bloop) borders() {
 		p.Y = -r
 	}
 }
+
 func (b *bloop) eat(food []*p5math.Vector) []*p5math.Vector {
 	for i := len(food) - 1; i >= 0; i-- {
 		if b.position.Dist(food[i]) < b.radius*2 {
@@ -68,6 +77,7 @@ func (b *bloop) eat(food []*p5math.Vector) []*p5math.Vector {
 	}
 	return food
 }
+
 func (b *bloop) reproduce() *bloop {
 	childGene := b.gene
 	if rand.Float32() < 0.01 {
@@ -98,7 +108,9 @@ func newGame() *game {
 
 func (g *game) Update() error {
 	mouse := util.Mouse()
-	if ebiten.IsMouseButtonPressed(ebiten.MouseButtonLeft) && (inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) || g.previousMouse == nil || *mouse != *g.previousMouse) {
+	pressed := inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft)
+	moved := g.previousMouse != nil && *mouse != *g.previousMouse
+	if pressed || (moved && ebiten.IsMouseButtonPressed(ebiten.MouseButtonLeft)) {
 		position := *mouse
 		g.bloops = append(g.bloops, newBloop(&position, rand.Float32()))
 	}

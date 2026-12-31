@@ -38,6 +38,7 @@ func (g *game) Update() error {
 	rigid.Step(g.bodies, 0.001*tick*tick, nil)
 	return nil
 }
+
 func (g *game) Draw(screen *ebiten.Image) {
 	// Reproduce the default Matter.js wireframe view.
 	screen.Fill(color.RGBA{20, 21, 31, 255})

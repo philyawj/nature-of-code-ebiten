@@ -47,7 +47,7 @@ func Polygon(screen *ebiten.Image, center *p5math.Vector, angle float64, fill, s
 	}
 }
 
-// Mouse returns the cursor in sketch coordinates, including positions outside a dragged window.
+// Mouse returns the cursor in sketch coordinates, even when dragging past an edge.
 func Mouse() *p5math.Vector {
 	x, y := ebiten.CursorPosition()
 	return p5math.NewVector(float32(x), float32(y))

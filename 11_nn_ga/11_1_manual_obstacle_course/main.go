@@ -31,11 +31,13 @@ const (
 type gate struct{ x, top float32 }
 
 func newGate() gate { return gate{x: screenWidth, top: rand.Float32() * (screenHeight - gap)} }
+
 func (g gate) collides(x, y float32) bool {
 	outsideOpening := y < g.top || y > g.top+gap
 	betweenEdges := x > g.x && x < g.x+gateWidth
 	return outsideOpening && betweenEdges
 }
+
 func (g gate) show(screen *ebiten.Image) {
 	// A pair of striped barriers marks the opening.
 	bottom := g.top + gap
@@ -50,6 +52,7 @@ type glider struct {
 }
 
 func (p *glider) lift() { p.velocity -= 10 }
+
 func (p *glider) update() {
 	p.velocity += 0.5
 	p.y += p.velocity
@@ -59,6 +62,7 @@ func (p *glider) update() {
 		p.velocity = 0
 	}
 }
+
 func (p *glider) show(screen *ebiten.Image) {
 	kite := []p5math.Vector{{X: -9}, {Y: -8}, {X: 10}, {Y: 8}}
 	util.Polygon(screen, p5math.NewVector(p.x, p.y), 0, color.Gray{127}, color.Black, 2, kite...)

@@ -43,6 +43,7 @@ func (c *mouseConstraint) grab(boxes []*rigid.Body, mouse *rigid.Vec) {
 		}
 	}
 }
+
 func (c *mouseConstraint) pull(mouse *rigid.Vec) {
 	// A damped spring pulls on the original grab point, so the box can turn.
 	b := c.body

@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on Craig Reynolds’ steering behaviors (https://www.red3d.com/cwr/steer/PathFollow.html).
+
 package main
 
 import (
@@ -27,6 +29,7 @@ type path struct {
 func newPath() *path {
 	return &path{p5math.NewVector(0, screenHeight/3), p5math.NewVector(screenWidth, 2*screenHeight/3), 20}
 }
+
 func (p *path) show(screen *ebiten.Image) {
 	a, b := p.start, p.end
 	vector.StrokeLine(screen, a.X, a.Y, b.X, b.Y, p.radius*2, color.NRGBA{0, 0, 0, 100}, true)

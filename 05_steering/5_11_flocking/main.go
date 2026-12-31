@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on Craig Reynolds’ flocking behaviors (https://www.red3d.com/cwr/boids/).
+
 package main
 
 import (
@@ -30,15 +32,19 @@ func newBoid(x, y float32) *boid {
 		position:     p5math.NewVector(x, y),
 		velocity:     p5math.NewVector(rand.Float32()*2-1, rand.Float32()*2-1),
 		acceleration: p5math.NewVector(0, 0),
-		radius:       3, maxSpeed: 3, maxForce: 0.05,
+		radius:       3,
+		maxSpeed:     3,
+		maxForce:     0.05,
 	}
 }
+
 func (b *boid) steer(desired *p5math.Vector) *p5math.Vector {
 	desired.SetMag(b.maxSpeed)
 	desired.Sub(b.velocity)
 	desired.Limit(b.maxForce)
 	return desired
 }
+
 func (b *boid) separate(neighbors []*boid) *p5math.Vector {
 	sum := p5math.NewVector(0, 0)
 	for _, other := range neighbors {
@@ -54,6 +60,7 @@ func (b *boid) separate(neighbors []*boid) *p5math.Vector {
 	}
 	return sum
 }
+
 func (b *boid) align(neighbors []*boid) *p5math.Vector {
 	average := p5math.NewVector(0, 0)
 	count := 0
@@ -70,6 +77,7 @@ func (b *boid) align(neighbors []*boid) *p5math.Vector {
 	average.Div(float32(count))
 	return b.steer(average)
 }
+
 func (b *boid) cohere(neighbors []*boid) *p5math.Vector {
 	center := p5math.NewVector(0, 0)
 	count := 0
@@ -86,6 +94,7 @@ func (b *boid) cohere(neighbors []*boid) *p5math.Vector {
 	center.Div(float32(count))
 	return b.steer(p5math.SubVectors(center, b.position))
 }
+
 func (b *boid) flock(neighbors []*boid) {
 	separation := b.separate(neighbors)
 	alignment := b.align(neighbors)
@@ -95,12 +104,14 @@ func (b *boid) flock(neighbors []*boid) {
 	b.acceleration.Add(alignment)
 	b.acceleration.Add(cohesion)
 }
+
 func (b *boid) update() {
 	b.velocity.Add(b.acceleration)
 	b.velocity.Limit(b.maxSpeed)
 	b.position.Add(b.velocity)
 	b.acceleration.Mult(0)
 }
+
 func (b *boid) borders() {
 	p, r := b.position, b.radius
 	if p.X < -r {
@@ -116,6 +127,7 @@ func (b *boid) borders() {
 		p.Y = -r
 	}
 }
+
 func (b *boid) show(screen *ebiten.Image) {
 	angle := b.velocity.Heading()
 	r := b.radius

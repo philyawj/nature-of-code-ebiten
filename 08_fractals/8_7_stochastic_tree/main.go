@@ -51,6 +51,7 @@ func (g *game) Update() error {
 	g.frame++
 	return nil
 }
+
 func (g *game) Draw(screen *ebiten.Image) { screen.DrawImage(g.tree, nil) }
 
 func (g *game) Layout(outsideWidth, outsideHeight int) (int, int) {

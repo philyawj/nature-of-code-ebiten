@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on Craig Reynolds’ steering behaviors (https://www.red3d.com/cwr/steer/).
+
 package main
 
 import (
@@ -31,16 +33,21 @@ func newVehicle(x, y, speed, force float32) *vehicle {
 		position:     p5math.NewVector(x, y),
 		velocity:     p5math.NewVector(3, 4),
 		acceleration: p5math.NewVector(0, 0),
-		radius:       6, maxSpeed: speed, maxForce: force,
+		radius:       6,
+		maxSpeed:     speed,
+		maxForce:     force,
 	}
 }
+
 func (v *vehicle) update() {
 	v.velocity.Add(v.acceleration)
 	v.velocity.Limit(v.maxSpeed)
 	v.position.Add(v.velocity)
 	v.acceleration.Mult(0)
 }
+
 func (v *vehicle) applyForce(force *p5math.Vector) { v.acceleration.Add(force) }
+
 func (v *vehicle) boundaries(offset float32) {
 	var desired *p5math.Vector
 	if v.position.X < offset {
@@ -61,6 +68,7 @@ func (v *vehicle) boundaries(offset float32) {
 	steer.Limit(v.maxForce)
 	v.applyForce(steer)
 }
+
 func (v *vehicle) show(screen *ebiten.Image) {
 	angle := v.velocity.Heading()
 	r := v.radius

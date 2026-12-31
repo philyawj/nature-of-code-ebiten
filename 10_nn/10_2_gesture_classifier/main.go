@@ -58,12 +58,14 @@ func newClassifier() *classifier {
 func (c *classifier) normalize(x, y float64) []float64 {
 	return []float64{p5math.MapRange(x, c.minX, c.maxX, 0, 1), p5math.MapRange(y, c.minY, c.maxY, 0, 1)}
 }
+
 func (c *classifier) trainEpoch() {
 	for _, s := range samples {
 		inputs := c.normalize(s.x, s.y)
 		c.network.Train(inputs, slices.Index(labels, s.label), 0.2)
 	}
 }
+
 func (c *classifier) classify(start, end *p5math.Vector) string {
 	direction := p5math.SubVectors(end, start)
 	if direction.Mag() == 0 {

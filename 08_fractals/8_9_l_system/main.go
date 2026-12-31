@@ -43,6 +43,7 @@ type state struct{ x, y, heading float64 }
 
 func (t turtle) render(screen *ebiten.Image, sentence string) {
 	current := state{x: screenWidth / 2, y: screenHeight}
+	// Each opening bracket saves both the position and direction.
 	var stack []state
 	for _, symbol := range sentence {
 		switch symbol {
@@ -83,6 +84,7 @@ func newGame() *game {
 func (g *game) Update() error {
 	return nil
 }
+
 func (g *game) Draw(screen *ebiten.Image) { screen.DrawImage(g.drawing, nil) }
 
 func (g *game) Layout(outsideWidth, outsideHeight int) (int, int) {

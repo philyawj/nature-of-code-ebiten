@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on Craig Reynolds’ steering behaviors (https://www.red3d.com/cwr/steer/FlowFollow.html).
+
 package main
 
 import (
@@ -36,12 +38,14 @@ func (f *flowField) reset() {
 		}
 	}
 }
+
 func (f *flowField) lookup(position *p5math.Vector) *p5math.Vector {
 	col := util.ConstrainToScreen(int(position.X/resolution), len(f))
 	row := util.ConstrainToScreen(int(position.Y/resolution), len(f[col]))
 	direction := *f[col][row]
 	return &direction
 }
+
 func (f *flowField) show(screen *ebiten.Image) {
 	for col, column := range f {
 		for row, direction := range column {
@@ -63,16 +67,21 @@ func newVehicle(x, y, speed, force float32) *vehicle {
 		position:     p5math.NewVector(x, y),
 		velocity:     p5math.NewVector(0, 0),
 		acceleration: p5math.NewVector(0, 0),
-		radius:       4, maxSpeed: speed, maxForce: force,
+		radius:       4,
+		maxSpeed:     speed,
+		maxForce:     force,
 	}
 }
+
 func (v *vehicle) update() {
 	v.velocity.Add(v.acceleration)
 	v.velocity.Limit(v.maxSpeed)
 	v.position.Add(v.velocity)
 	v.acceleration.Mult(0)
 }
+
 func (v *vehicle) applyForce(force *p5math.Vector) { v.acceleration.Add(force) }
+
 func (v *vehicle) borders() {
 	p, r := v.position, v.radius
 	if p.X < -r {
@@ -88,12 +97,14 @@ func (v *vehicle) borders() {
 		p.Y = -r
 	}
 }
+
 func (v *vehicle) show(screen *ebiten.Image) {
 	angle := v.velocity.Heading()
 	r := v.radius
 	triangle := []p5math.Vector{{X: r * 2}, {X: -r * 2, Y: -r}, {X: -r * 2, Y: r}}
 	util.Polygon(screen, v.position, angle, color.Gray{127}, color.Black, 2, triangle...)
 }
+
 func (v *vehicle) follow(flow *flowField) {
 	desired := flow.lookup(v.position)
 	desired.Mult(v.maxSpeed)
@@ -112,7 +123,10 @@ func newGame() *game {
 	g := &game{debug: true}
 	g.flow.reset()
 	for i := range g.vehicles {
-		g.vehicles[i] = newVehicle(rand.Float32()*screenWidth, rand.Float32()*screenHeight, 2+rand.Float32()*3, 0.1+rand.Float32()*0.4)
+		x, y := rand.Float32()*screenWidth, rand.Float32()*screenHeight
+		speed := 2 + rand.Float32()*3
+		force := 0.1 + rand.Float32()*0.4
+		g.vehicles[i] = newVehicle(x, y, speed, force)
 	}
 	return g
 }

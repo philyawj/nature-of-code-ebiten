@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Pendulum model from http://www.myphysicslab.com/pendulum1.html.
+
 package main
 
 import (
@@ -44,7 +46,13 @@ func (p *pendulum) update() {
 type game struct{ pendulum *pendulum }
 
 func newGame() *game {
-	return &game{&pendulum{pivot: p5math.NewVector(screenWidth/2, 0), bob: p5math.NewVector(0, 0), length: 175, angle: math.Pi / 4}}
+	p := &pendulum{
+		pivot:  p5math.NewVector(screenWidth/2, 0),
+		bob:    p5math.NewVector(0, 0),
+		length: 175,
+		angle:  math.Pi / 4,
+	}
+	return &game{pendulum: p}
 }
 
 func (g *game) Update() error {

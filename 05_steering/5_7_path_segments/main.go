@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on Craig Reynolds’ steering behaviors (https://www.red3d.com/cwr/steer/PathFollow.html).
+
 package main
 
 import (
@@ -34,6 +36,7 @@ func newPath() *path {
 	p.addPoint(screenWidth+20, screenHeight/2)
 	return p
 }
+
 func (p *path) show(screen *ebiten.Image) {
 	for i := 1; i < len(p.points); i++ {
 		a, b := p.points[i-1], p.points[i]

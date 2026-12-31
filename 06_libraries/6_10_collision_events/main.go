@@ -48,6 +48,7 @@ func newGame() *game {
 	wall := boundary(screenWidth/2, screenHeight-5, screenWidth, 10)
 	return &game{wall: wall, bodies: []*rigid.Body{wall}, colors: make(map[*rigid.Body]color.Color)}
 }
+
 func (g *game) collisionStart(a, b *rigid.Body) {
 	if a == g.wall || b == g.wall {
 		return

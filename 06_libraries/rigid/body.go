@@ -34,8 +34,10 @@ type Body struct {
 	inverseMass, inverseInertia, extent float32
 }
 
-func cross(a, b Vec) float32      { return a.X*b.Y - a.Y*b.X }
-func difference(a, b Vec) Vec     { return *p5math.SubVectors(&a, &b) }
+func cross(a, b Vec) float32 { return a.X*b.Y - a.Y*b.X }
+
+func difference(a, b Vec) Vec { return *p5math.SubVectors(&a, &b) }
+
 func scaled(a Vec, n float32) Vec { return *p5math.MultVectors(&a, n) }
 
 // Compute the area and centroid by splitting a polygon into signed triangles.

@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on Craig Reynolds’ steering behaviors (https://www.red3d.com/cwr/steer/PathFollow.html).
+
 package main
 
 import (
@@ -38,6 +40,7 @@ func newPath() *path {
 	p.addPoint(screenWidth+20, screenHeight/2)
 	return p
 }
+
 func (p *path) show(screen *ebiten.Image) {
 	for i := 1; i < len(p.points); i++ {
 		a, b := p.points[i-1], p.points[i]
@@ -62,16 +65,21 @@ func newVehicle(x, y, speed, force float32) *vehicle {
 		position:     p5math.NewVector(x, y),
 		velocity:     p5math.NewVector(2, 0),
 		acceleration: p5math.NewVector(0, 0),
-		radius:       4, maxSpeed: speed, maxForce: force,
+		radius:       4,
+		maxSpeed:     speed,
+		maxForce:     force,
 	}
 }
+
 func (v *vehicle) update() {
 	v.velocity.Add(v.acceleration)
 	v.velocity.Limit(v.maxSpeed)
 	v.position.Add(v.velocity)
 	v.acceleration.Mult(0)
 }
+
 func (v *vehicle) applyForce(force *p5math.Vector) { v.acceleration.Add(force) }
+
 func (v *vehicle) seek(target *p5math.Vector) {
 	desired := p5math.SubVectors(target, v.position)
 	if desired.Mag() == 0 {
@@ -82,6 +90,7 @@ func (v *vehicle) seek(target *p5math.Vector) {
 	steer.Limit(v.maxForce)
 	v.applyForce(steer)
 }
+
 func (v *vehicle) show(screen *ebiten.Image) {
 	angle := v.velocity.Heading()
 	r := v.radius
@@ -97,6 +106,7 @@ func normalPoint(position, a, b *p5math.Vector) *p5math.Vector {
 	ab.Mult(ap.Dot(ab))
 	return p5math.AddVectors(a, ab)
 }
+
 func (v *vehicle) follow(p *path) {
 	future := *v.velocity
 	future.SetMag(50)
@@ -124,6 +134,7 @@ func (v *vehicle) follow(p *path) {
 		v.seek(v.target)
 	}
 }
+
 func (v *vehicle) showPrediction(screen *ebiten.Image) {
 	a, b := v.future, v.normal
 	vector.StrokeLine(screen, v.position.X, v.position.Y, a.X, a.Y, 1, color.Black, true)
@@ -145,7 +156,8 @@ type game struct {
 
 func newGame() *game {
 	return &game{
-		path: newPath(), debug: true,
+		path:     newPath(),
+		debug:    true,
 		vehicles: [2]*vehicle{newVehicle(0, screenHeight/2, 2, 0.04), newVehicle(0, screenHeight/2, 3, 0.1)},
 	}
 }

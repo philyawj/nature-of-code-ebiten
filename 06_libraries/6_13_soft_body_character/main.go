@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// See also The Coding Train’s soft body at https://thecodingtrain.com/challenges/177-soft-body-character.
+
 package main
 
 import (

@@ -28,6 +28,7 @@ const (
 type dna [len(target)]byte
 
 func randomCharacter() byte { return byte(32 + rand.Intn(95)) }
+
 func (genes dna) fitness() float64 {
 	score := 0
 	for i, c := range genes {
@@ -37,6 +38,7 @@ func (genes dna) fitness() float64 {
 	}
 	return float64(score) / float64(len(target))
 }
+
 func (genes dna) crossover(partner dna) dna {
 	midpoint := rand.Intn(len(genes))
 	var child dna
@@ -49,6 +51,7 @@ func (genes dna) crossover(partner dna) dna {
 	}
 	return child
 }
+
 func (genes *dna) mutate() {
 	for i := range genes {
 		if rand.Float64() < mutationRate {

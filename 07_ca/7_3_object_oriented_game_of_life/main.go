@@ -37,6 +37,7 @@ func (c *cell) update(neighbors int) {
 		c.state = 1
 	}
 }
+
 func (c *cell) show(screen *ebiten.Image) {
 	var fill color.Color = color.Black
 	switch {

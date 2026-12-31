@@ -34,7 +34,9 @@ func newParticle(x, y float32) *particle {
 		lifespan:     255,
 	}
 }
+
 func (p *particle) applyForce(force *p5math.Vector) { p.acceleration.Add(force) }
+
 func (p *particle) update() {
 	p.applyForce(p5math.NewVector(0, 0.05))
 	p.velocity.Add(p.acceleration)
@@ -42,7 +44,9 @@ func (p *particle) update() {
 	p.lifespan -= 2
 	p.acceleration.Mult(0)
 }
+
 func (p *particle) isDead() bool { return p.lifespan < 0 }
+
 func (p *particle) show(screen *ebiten.Image) {
 	alpha := uint8(p.lifespan)
 	util.Circle(screen, p.position.X, p.position.Y, 4, color.NRGBA{127, 127, 127, alpha}, color.NRGBA{0, 0, 0, alpha}, 2)

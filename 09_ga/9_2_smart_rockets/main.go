@@ -42,6 +42,7 @@ func newDNA() dna {
 	}
 	return genes
 }
+
 func (genes *dna) crossover(partner *dna) dna {
 	midpoint := rand.Intn(len(genes))
 	var child dna
@@ -49,6 +50,7 @@ func (genes *dna) crossover(partner *dna) dna {
 	copy(child[midpoint:], partner[midpoint:])
 	return child
 }
+
 func (genes *dna) mutate(rate float64) {
 	for i := range genes {
 		if rand.Float64() < rate {
@@ -65,21 +67,25 @@ type rocket struct {
 
 func newRocket(genes dna) *rocket {
 	return &rocket{
-		position: p5math.NewVector(screenWidth/2, screenHeight+20),
-		velocity: p5math.NewVector(0, 0), acceleration: p5math.NewVector(0, 0),
-		genes: genes,
+		position:     p5math.NewVector(screenWidth/2, screenHeight+20),
+		velocity:     p5math.NewVector(0, 0),
+		acceleration: p5math.NewVector(0, 0),
+		genes:        genes,
 	}
 }
+
 func (r *rocket) move(cycle int) {
 	r.acceleration.Add(&r.genes[cycle])
 	r.velocity.Add(r.acceleration)
 	r.position.Add(r.velocity)
 	r.acceleration.Mult(0)
 }
+
 func (r *rocket) calculateFitness(target *p5math.Vector) {
 	distance := max(0.001, float64(r.position.Dist(target)))
 	r.fitness = 1 / (distance * distance)
 }
+
 func (r *rocket) show(screen *ebiten.Image) {
 	angle := r.velocity.Heading() + math.Pi/2
 	for _, x := range []float32{-2, 2} {
@@ -102,6 +108,7 @@ func newPopulation(count int) *population {
 	}
 	return p
 }
+
 func (p *population) weightedSelection() *dna {
 	choice := rand.Float64()
 	for _, r := range p.rockets {
@@ -112,6 +119,7 @@ func (p *population) weightedSelection() *dna {
 	}
 	return &p.rockets[len(p.rockets)-1].genes
 }
+
 func (p *population) reproduce(target *p5math.Vector) {
 	var total float64
 	for _, r := range p.rockets {

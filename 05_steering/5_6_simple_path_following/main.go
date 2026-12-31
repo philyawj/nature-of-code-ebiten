@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on Craig Reynolds’ steering behaviors (https://www.red3d.com/cwr/steer/PathFollow.html).
+
 package main
 
 import (
@@ -29,6 +31,7 @@ type path struct {
 func newPath() *path {
 	return &path{p5math.NewVector(0, screenHeight/3), p5math.NewVector(screenWidth, 2*screenHeight/3), 20}
 }
+
 func (p *path) show(screen *ebiten.Image) {
 	a, b := p.start, p.end
 	vector.StrokeLine(screen, a.X, a.Y, b.X, b.Y, p.radius*2, color.NRGBA{0, 0, 0, 50}, true)
@@ -47,16 +50,21 @@ func newVehicle(x, y, speed, force float32) *vehicle {
 		position:     p5math.NewVector(x, y),
 		velocity:     p5math.NewVector(2, 0),
 		acceleration: p5math.NewVector(0, 0),
-		radius:       4, maxSpeed: speed, maxForce: force,
+		radius:       4,
+		maxSpeed:     speed,
+		maxForce:     force,
 	}
 }
+
 func (v *vehicle) update() {
 	v.velocity.Add(v.acceleration)
 	v.velocity.Limit(v.maxSpeed)
 	v.position.Add(v.velocity)
 	v.acceleration.Mult(0)
 }
+
 func (v *vehicle) applyForce(force *p5math.Vector) { v.acceleration.Add(force) }
+
 func (v *vehicle) seek(target *p5math.Vector) {
 	desired := p5math.SubVectors(target, v.position)
 	if desired.Mag() == 0 {
@@ -67,6 +75,7 @@ func (v *vehicle) seek(target *p5math.Vector) {
 	steer.Limit(v.maxForce)
 	v.applyForce(steer)
 }
+
 func (v *vehicle) show(screen *ebiten.Image) {
 	angle := v.velocity.Heading()
 	r := v.radius
@@ -82,6 +91,7 @@ func normalPoint(position, a, b *p5math.Vector) *p5math.Vector {
 	ab.Mult(ap.Dot(ab))
 	return p5math.AddVectors(a, ab)
 }
+
 func (v *vehicle) follow(p *path) {
 	future := *v.velocity
 	future.SetMag(25)
@@ -98,6 +108,7 @@ func (v *vehicle) follow(p *path) {
 	// The example draws its marker one more step down the path.
 	v.target.Add(along)
 }
+
 func (v *vehicle) showPrediction(screen *ebiten.Image) {
 	a, b := v.future, v.normal
 	vector.StrokeLine(screen, v.position.X, v.position.Y, a.X, a.Y, 1, color.Black, true)
@@ -119,7 +130,8 @@ type game struct {
 
 func newGame() *game {
 	return &game{
-		path: newPath(), debug: true,
+		path:     newPath(),
+		debug:    true,
 		vehicles: [2]*vehicle{newVehicle(0, screenHeight/2, 2, 0.02), newVehicle(0, screenHeight/2, 3, 0.05)},
 	}
 }

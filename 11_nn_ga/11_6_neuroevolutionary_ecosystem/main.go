@@ -63,9 +63,12 @@ type creature struct {
 
 func newCreature(x, y float32, brain *neural.Network) *creature {
 	c := &creature{
-		position: p5math.NewVector(x, y),
-		velocity: p5math.NewVector(0, 0), acceleration: p5math.NewVector(0, 0),
-		radius: fullSize, health: 100, brain: brain,
+		position:     p5math.NewVector(x, y),
+		velocity:     p5math.NewVector(0, 0),
+		acceleration: p5math.NewVector(0, 0),
+		radius:       fullSize,
+		health:       100,
+		brain:        brain,
 	}
 	for i := range c.sensors {
 		angle := 2 * math.Pi * float64(i) / sensorCount
@@ -75,11 +78,13 @@ func newCreature(x, y float32, brain *neural.Network) *creature {
 	}
 	return c
 }
+
 func (c *creature) reproduce() *creature {
 	brain := c.brain.Copy()
 	brain.Mutate(0.1)
 	return newCreature(c.position.X, c.position.Y, brain)
 }
+
 func (c *creature) think(treats []*food) {
 	var inputs [sensorCount]float64
 	for i := range c.sensors {
@@ -91,6 +96,7 @@ func (c *creature) think(treats []*food) {
 	force.SetMag(float32(outputs[1]))
 	c.acceleration.Add(force)
 }
+
 func (c *creature) eat(treats []*food) {
 	for i, treat := range treats {
 		if c.position.Dist(treat.position) < c.radius+treat.radius {
@@ -102,6 +108,7 @@ func (c *creature) eat(treats []*food) {
 		}
 	}
 }
+
 func (c *creature) update() {
 	c.velocity.Add(c.acceleration)
 	c.velocity.Limit(2)
@@ -109,6 +116,7 @@ func (c *creature) update() {
 	c.acceleration.Mult(0)
 	c.health -= 0.25
 }
+
 func (c *creature) borders() {
 	p, r := c.position, c.radius
 	if p.X < -r {
@@ -124,6 +132,7 @@ func (c *creature) borders() {
 		p.Y = -r
 	}
 }
+
 func (c *creature) show(screen *ebiten.Image) {
 	ink := color.NRGBA{0, 0, 0, uint8(min(255, c.health*2))}
 	p := c.position
@@ -154,6 +163,7 @@ func newGame() *game {
 	}
 	return g
 }
+
 func (g *game) step() {
 	for i := len(g.bloops) - 1; i >= 0; i-- {
 		b := g.bloops[i]

@@ -106,7 +106,13 @@ type game struct {
 }
 
 func newGame() *game {
-	return &game{mover: newMover(300, 50, 2), attractor: &attractor{position: p5math.NewVector(screenWidth/2, screenHeight/2), mass: 20}}
+	return &game{
+		mover: newMover(300, 50, 2),
+		attractor: &attractor{
+			position: p5math.NewVector(screenWidth/2, screenHeight/2),
+			mass:     20,
+		},
+	}
 }
 
 func (g *game) Update() error {

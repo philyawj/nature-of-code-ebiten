@@ -49,7 +49,12 @@ func (g *game) Update() error {
 	if rand.Float32() < 0.1 {
 		g.bodies = append(g.bodies, newBox(screenWidth/2, 50))
 	}
-	g.bodies = slices.DeleteFunc(g.bodies, func(b *rigid.Body) bool { return b.Position.Y > screenHeight+2*b.Parts[0].Vertices[1].X })
+	g.bodies = slices.DeleteFunc(g.bodies, func(b *rigid.Body) bool {
+		// The first two corners span the width of the unrotated box.
+		corners := b.Parts[0].Vertices
+		width := corners[1].X - corners[0].X
+		return b.Position.Y > screenHeight+width
+	})
 	return nil
 }
 

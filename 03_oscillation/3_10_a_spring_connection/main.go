@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Shiffman credits the spring model at http://www.myphysicslab.com/spring2d.html.
+
 package main
 
 import (
@@ -30,6 +32,7 @@ type bob struct {
 func (b *bob) applyForce(force *p5math.Vector) {
 	b.acceleration.Add(p5math.DivVectors(force, b.mass))
 }
+
 func (b *bob) update() {
 	b.velocity.Add(b.acceleration)
 	b.velocity.Mult(b.damping)
@@ -49,6 +52,7 @@ func (s *spring) connect(b *bob) {
 	force.SetMag(-s.k * stretch)
 	b.applyForce(force)
 }
+
 func (s *spring) constrainLength(b *bob, minLength, maxLength float32) {
 	direction := p5math.SubVectors(b.position, s.anchor)
 	length := direction.Mag()
@@ -69,7 +73,13 @@ type game struct {
 
 func newGame() *game {
 	return &game{
-		bob:    &bob{position: p5math.NewVector(screenWidth/2, 100), velocity: p5math.NewVector(0, 0), acceleration: p5math.NewVector(0, 0), mass: 24, damping: 0.98},
+		bob: &bob{
+			position:     p5math.NewVector(screenWidth/2, 100),
+			velocity:     p5math.NewVector(0, 0),
+			acceleration: p5math.NewVector(0, 0),
+			mass:         24,
+			damping:      0.98,
+		},
 		spring: &spring{anchor: p5math.NewVector(screenWidth/2, 10), restLength: 100, k: 0.2},
 	}
 }

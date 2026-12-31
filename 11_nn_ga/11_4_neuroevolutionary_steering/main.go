@@ -47,11 +47,14 @@ type creature struct {
 
 func newCreature(brain *neural.Network) *creature {
 	return &creature{
-		position: p5math.NewVector(rand.Float32()*screenWidth, rand.Float32()*screenHeight),
-		velocity: p5math.NewVector(0, 0), acceleration: p5math.NewVector(0, 0),
-		brain: brain, maxSpeed: 4,
+		position:     p5math.NewVector(rand.Float32()*screenWidth, rand.Float32()*screenHeight),
+		velocity:     p5math.NewVector(0, 0),
+		acceleration: p5math.NewVector(0, 0),
+		brain:        brain,
+		maxSpeed:     4,
 	}
 }
+
 func (c *creature) seek(target *glow) {
 	direction := p5math.SubVectors(target.position, c.position)
 	distance := direction.Mag() / screenWidth
@@ -65,6 +68,7 @@ func (c *creature) seek(target *glow) {
 	force.SetMag(float32(outputs[1]))
 	c.acceleration.Add(force)
 }
+
 func (c *creature) update(target *glow) {
 	c.velocity.Add(c.acceleration)
 	c.velocity.Limit(c.maxSpeed)
@@ -75,6 +79,7 @@ func (c *creature) update(target *glow) {
 		c.fitness++
 	}
 }
+
 func (c *creature) show(screen *ebiten.Image) {
 	triangle := []p5math.Vector{{X: 8}, {X: -8, Y: -4}, {X: -8, Y: 4}}
 	util.Polygon(screen, c.position, c.velocity.Heading(), color.Gray{127}, color.Black, 1, triangle...)
@@ -94,6 +99,7 @@ func newGame() *game {
 	}
 	return g
 }
+
 func (g *game) weightedSelection() *neural.Network {
 	choice := rand.Float64()
 	for _, p := range g.creatures {
@@ -104,6 +110,7 @@ func (g *game) weightedSelection() *neural.Network {
 	}
 	return g.creatures[len(g.creatures)-1].brain
 }
+
 func (g *game) reproduce() {
 	total := 0.0
 	for _, p := range g.creatures {

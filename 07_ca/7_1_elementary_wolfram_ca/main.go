@@ -58,6 +58,7 @@ func (g *game) Update() error {
 	g.generation++
 	return nil
 }
+
 func (g *game) Draw(screen *ebiten.Image) { screen.DrawImage(g.history, nil) }
 
 func (g *game) Layout(outsideWidth, outsideHeight int) (int, int) {

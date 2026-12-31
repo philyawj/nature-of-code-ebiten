@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Interactive selection follows Karl Sims’ work (http://www.genarts.com/karl/papers/siggraph91.html).
+
 package main
 
 import (
@@ -35,6 +37,7 @@ func (genes dna) crossover(partner dna) dna {
 	copy(child[midpoint:], partner[midpoint:])
 	return child
 }
+
 func (genes *dna) mutate(rate float32) {
 	for i := range genes {
 		if rand.Float32() < rate {
@@ -53,12 +56,14 @@ type flower struct {
 func newFlower(index int, genes dna) flower {
 	return flower{genes: genes, x: 40 + float32(index)*80, fitness: 1}
 }
+
 func (f *flower) rollover(mouse *p5math.Vector) {
 	f.highlighted = mouse.X > f.x-35 && mouse.X < f.x+35 && mouse.Y > 50 && mouse.Y < 190
 	if f.highlighted {
 		f.fitness += 0.25
 	}
 }
+
 func (f flower) show(screen *ebiten.Image) {
 	// Each group of genes controls one visible trait.
 	genes := f.genes
@@ -104,6 +109,7 @@ func newGame() *game {
 	}
 	return g
 }
+
 func (g *game) weightedSelection(total float64) dna {
 	choice := rand.Float64() * total
 	for _, f := range g.flowers {
@@ -114,6 +120,7 @@ func (g *game) weightedSelection(total float64) dna {
 	}
 	return g.flowers[len(g.flowers)-1].genes
 }
+
 func (g *game) nextGeneration() {
 	total := 0.0
 	for _, f := range g.flowers {
@@ -135,7 +142,8 @@ func (g *game) Update() error {
 	for i := range g.flowers {
 		g.flowers[i].rollover(mouse)
 	}
-	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) && mouse.X >= 10 && mouse.X <= 160 && mouse.Y >= 10 && mouse.Y <= 32 {
+	overButton := mouse.X >= 10 && mouse.X <= 160 && mouse.Y >= 10 && mouse.Y <= 32
+	if overButton && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
 		g.nextGeneration()
 	}
 	return nil

@@ -43,6 +43,7 @@ func newDNA() dna {
 	}
 	return genes
 }
+
 func (genes *dna) crossover(partner *dna) dna {
 	midpoint := rand.Intn(len(genes))
 	var child dna
@@ -50,6 +51,7 @@ func (genes *dna) crossover(partner *dna) dna {
 	copy(child[midpoint:], partner[midpoint:])
 	return child
 }
+
 func (genes *dna) mutate(rate float64) {
 	for i := range genes {
 		if rand.Float64() < rate {
@@ -66,6 +68,7 @@ type obstacle struct {
 func (o obstacle) contains(p *p5math.Vector) bool {
 	return p.X > o.position.X && p.X < o.position.X+o.width && p.Y > o.position.Y && p.Y < o.position.Y+o.height
 }
+
 func (o obstacle) show(screen *ebiten.Image) {
 	vector.FillRect(screen, o.position.X, o.position.Y, o.width, o.height, color.Gray{175}, false)
 	vector.StrokeRect(screen, o.position.X, o.position.Y, o.width, o.height, 2, color.Black, true)
@@ -81,17 +84,21 @@ type rocket struct {
 
 func newRocket(genes dna) *rocket {
 	return &rocket{
-		position: p5math.NewVector(screenWidth/2, screenHeight-20),
-		velocity: p5math.NewVector(0, 0), acceleration: p5math.NewVector(0, 0),
-		genes: genes, recordDistance: math.Inf(1),
+		position:       p5math.NewVector(screenWidth/2, screenHeight-20),
+		velocity:       p5math.NewVector(0, 0),
+		acceleration:   p5math.NewVector(0, 0),
+		genes:          genes,
+		recordDistance: math.Inf(1),
 	}
 }
+
 func (r *rocket) move(cycle int) {
 	r.acceleration.Add(&r.genes[cycle])
 	r.velocity.Add(r.acceleration)
 	r.position.Add(r.velocity)
 	r.acceleration.Mult(0)
 }
+
 func (r *rocket) checkTarget(target obstacle) {
 	distance := r.position.Dist(target.position)
 	r.recordDistance = min(r.recordDistance, float64(distance))
@@ -102,6 +109,7 @@ func (r *rocket) checkTarget(target obstacle) {
 		r.finishCounter++
 	}
 }
+
 func (r *rocket) run(walls []obstacle) {
 	if r.hitTarget || r.hitObstacle {
 		return
@@ -114,6 +122,7 @@ func (r *rocket) run(walls []obstacle) {
 		}
 	}
 }
+
 func (r *rocket) calculateFitness() {
 	// An immediate hit or an exact match must still give finite fitness.
 	cost := float64(max(1, r.finishCounter)) * max(0.001, r.recordDistance)
@@ -125,6 +134,7 @@ func (r *rocket) calculateFitness() {
 		r.fitness *= 2
 	}
 }
+
 func (r *rocket) show(screen *ebiten.Image) {
 	angle := r.velocity.Heading() + math.Pi/2
 	for _, x := range []float32{-2, 2} {
@@ -147,6 +157,7 @@ func newPopulation(count int) *population {
 	}
 	return p
 }
+
 func (p *population) weightedSelection() *dna {
 	choice := rand.Float64()
 	for _, r := range p.rockets {
@@ -157,6 +168,7 @@ func (p *population) weightedSelection() *dna {
 	}
 	return &p.rockets[len(p.rockets)-1].genes
 }
+
 func (p *population) reproduce() {
 	var total float64
 	for _, r := range p.rockets {

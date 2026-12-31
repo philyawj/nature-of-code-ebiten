@@ -50,12 +50,14 @@ func newParticle(x, y float32) *particle {
 		lifespan:     100,
 	}
 }
+
 func (p *particle) update() {
 	p.velocity.Add(p.acceleration)
 	p.position.Add(p.velocity)
 	p.acceleration.Mult(0)
 	p.lifespan -= 2
 }
+
 func (p *particle) show(screen, texture *ebiten.Image) {
 	options := &ebiten.DrawImageOptions{}
 	options.GeoM.Translate(float64(p.position.X)-16, float64(p.position.Y)-16)
@@ -74,6 +76,7 @@ func (e *emitter) applyForce(wind *p5math.Vector) {
 		p.acceleration.Add(wind)
 	}
 }
+
 func (e *emitter) update() {
 	for _, p := range e.particles {
 		p.update()
@@ -100,6 +103,7 @@ func (g *game) Update() error {
 	e.particles = append(e.particles, newParticle(e.origin.X, e.origin.Y))
 	return nil
 }
+
 func (g *game) Draw(screen *ebiten.Image) {
 	screen.Fill(color.Black)
 	for _, p := range g.emitter.particles {

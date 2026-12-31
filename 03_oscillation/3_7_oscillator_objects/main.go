@@ -31,7 +31,9 @@ func newOscillator() *oscillator {
 		amplitude:     p5math.NewVector(20+rand.Float32()*(screenWidth/2-20), 20+rand.Float32()*(screenHeight/2-20)),
 	}
 }
+
 func (o *oscillator) update() { o.angle.Add(o.angleVelocity) }
+
 func (o *oscillator) show(screen *ebiten.Image) {
 	x := screenWidth/2 + o.amplitude.X*float32(math.Sin(float64(o.angle.X)))
 	y := screenHeight/2 + o.amplitude.Y*float32(math.Sin(float64(o.angle.Y)))

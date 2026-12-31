@@ -4,6 +4,8 @@
 // published by No Starch Press® Inc., licensed under CC BY-NC-SA 4.0.
 // Rewritten in Go using the Ebitengine game engine.
 
+// Based on Craig Reynolds’ steering behaviors (https://www.red3d.com/cwr/steer/).
+
 package main
 
 import (
@@ -30,16 +32,21 @@ func newVehicle(x, y, speed, force float32) *vehicle {
 		position:     p5math.NewVector(x, y),
 		velocity:     p5math.NewVector(0, 0),
 		acceleration: p5math.NewVector(0, 0),
-		radius:       6, maxSpeed: speed, maxForce: force,
+		radius:       6,
+		maxSpeed:     speed,
+		maxForce:     force,
 	}
 }
+
 func (v *vehicle) update() {
 	v.velocity.Add(v.acceleration)
 	v.velocity.Limit(v.maxSpeed)
 	v.position.Add(v.velocity)
 	v.acceleration.Mult(0)
 }
+
 func (v *vehicle) applyForce(force *p5math.Vector) { v.acceleration.Add(force) }
+
 func (v *vehicle) borders() {
 	p, r := v.position, v.radius
 	if p.X < -r {
@@ -55,6 +62,7 @@ func (v *vehicle) borders() {
 		p.Y = -r
 	}
 }
+
 func (v *vehicle) separate(vehicles []*vehicle) *p5math.Vector {
 	desiredSeparation := v.radius * 2
 	sum := p5math.NewVector(0, 0)
@@ -76,6 +84,7 @@ func (v *vehicle) separate(vehicles []*vehicle) *p5math.Vector {
 	}
 	return sum
 }
+
 func (v *vehicle) seek(target *p5math.Vector) *p5math.Vector {
 	desired := p5math.SubVectors(target, v.position)
 	desired.SetMag(v.maxSpeed)
@@ -83,6 +92,7 @@ func (v *vehicle) seek(target *p5math.Vector) *p5math.Vector {
 	steer.Limit(v.maxForce)
 	return steer
 }
+
 func (v *vehicle) applyBehaviors(vehicles []*vehicle, mouse *p5math.Vector) {
 	separation := v.separate(vehicles)
 	seek := v.seek(mouse)

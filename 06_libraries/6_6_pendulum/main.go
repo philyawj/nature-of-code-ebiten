@@ -40,6 +40,7 @@ func newPendulum(x, y, length float32) *pendulum {
 	bob.Restitution = 0.6
 	return &pendulum{anchor, bob, length}
 }
+
 func (p *pendulum) constrain() {
 	// Restore the arm length and remove velocity along the arm.
 	arm := p5math.SubVectors(&p.bob.Position, &p.anchor.Position)

@@ -32,6 +32,7 @@ func newPerceptron() *perceptron {
 	}
 	return p
 }
+
 func (p *perceptron) feedforward(inputs [3]float64) float64 {
 	sum := 0.0
 	for i, weight := range p.weights {
@@ -42,6 +43,7 @@ func (p *perceptron) feedforward(inputs [3]float64) float64 {
 	}
 	return -1
 }
+
 func (p *perceptron) train(inputs [3]float64, desired float64) {
 	guess := p.feedforward(inputs)
 	difference := desired - guess

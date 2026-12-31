@@ -29,6 +29,7 @@ func (m *mover) update() {
 	m.velocity.Limit(4)
 	m.position.Add(m.velocity)
 }
+
 func (m *mover) checkEdges() {
 	if m.position.X > screenWidth {
 		m.position.X = 0
