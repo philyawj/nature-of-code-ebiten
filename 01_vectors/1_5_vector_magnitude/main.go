@@ -50,7 +50,7 @@ func (g *game) Draw(screen *ebiten.Image) {
 	screen.Fill(color.White)
 
 	vector.StrokeLine(screen, g.centerVec.X, g.centerVec.Y, g.centerVec.X+g.subVec.X, g.centerVec.Y+g.subVec.Y, 2, color.Black, true)
-	vector.DrawFilledRect(screen, 10, 10, g.mag, 10, color.Black, false)
+	vector.FillRect(screen, 10, 10, g.mag, 10, color.Black, false)
 }
 
 func (g *game) Layout(outsideWidth, outsideHeight int) (int, int) {

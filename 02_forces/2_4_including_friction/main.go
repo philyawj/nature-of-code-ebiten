@@ -73,7 +73,7 @@ func (m *mover) bounceEdges() {
 }
 
 func (m *mover) show(screen *ebiten.Image) {
-	vector.DrawFilledCircle(screen, float32(m.position.X), float32(m.position.Y), m.radius, color.NRGBA{127, 127, 127, 127}, true)
+	vector.FillCircle(screen, float32(m.position.X), float32(m.position.Y), m.radius, color.NRGBA{127, 127, 127, 127}, true)
 	vector.StrokeCircle(screen, float32(m.position.X), float32(m.position.Y), m.radius, 2, color.Black, true)
 }
 

@@ -56,7 +56,7 @@ func (g *game) Draw(screen *ebiten.Image) {
 		rectWidth := barWidth
 		rectHeight := barHeight
 
-		vector.DrawFilledRect(screen, rectX, rectY, rectWidth, rectHeight, color.RGBA{127, 127, 127, 255}, false)
+		vector.FillRect(screen, rectX, rectY, rectWidth, rectHeight, color.RGBA{127, 127, 127, 255}, false)
 		vector.StrokeRect(screen, rectX, rectY, rectWidth, rectHeight, 2, color.Black, false)
 	}
 }

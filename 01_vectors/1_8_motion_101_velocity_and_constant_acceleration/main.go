@@ -55,7 +55,7 @@ func (m *mover) checkEdges() {
 }
 
 func (m *mover) show(screen *ebiten.Image) {
-	vector.DrawFilledCircle(screen, float32(m.position.X), float32(m.position.Y), 24, color.RGBA{127, 127, 127, 255}, true)
+	vector.FillCircle(screen, float32(m.position.X), float32(m.position.Y), 24, color.RGBA{127, 127, 127, 255}, true)
 	vector.StrokeCircle(screen, float32(m.position.X), float32(m.position.Y), 24, 2, color.Black, true)
 }
 

@@ -12,7 +12,7 @@ The original p5.js examples can be found at [natureofcode.com/examples](https://
 
 ## How To Run
 
-You will need to have [Go](https://golang.org/) installed (version 1.24.5 or newer).
+You will need to have [Go](https://golang.org/) installed (version 1.25.0 or newer).
 
 Each example is in its own directory with a `main.go` file. To run an example, navigate to its directory and run:
 
