@@ -40,6 +40,7 @@ func (p *path) show(screen *ebiten.Image) {
 
 type vehicle struct {
 	position, velocity, acceleration *p5math.Vector
+	predictionStart, drawPosition    p5math.Vector
 	future, normal, target           *p5math.Vector
 	outside                          bool
 	radius, maxSpeed, maxForce       float32
@@ -80,7 +81,7 @@ func (v *vehicle) show(screen *ebiten.Image) {
 	angle := v.velocity.Heading()
 	r := v.radius
 	triangle := []p5math.Vector{{X: r * 2}, {X: -r * 2, Y: -r}, {X: -r * 2, Y: r}}
-	util.Polygon(screen, v.position, angle, color.Gray{127}, color.Black, 2, triangle...)
+	util.Polygon(screen, &v.drawPosition, angle, color.Gray{127}, color.Black, 2, triangle...)
 }
 
 // Project the future position onto the line through a and b.
@@ -111,7 +112,7 @@ func (v *vehicle) follow(p *path) {
 
 func (v *vehicle) showPrediction(screen *ebiten.Image) {
 	a, b := v.future, v.normal
-	vector.StrokeLine(screen, v.position.X, v.position.Y, a.X, a.Y, 1, color.Black, true)
+	vector.StrokeLine(screen, v.predictionStart.X, v.predictionStart.Y, a.X, a.Y, 1, color.Black, true)
 	vector.StrokeLine(screen, a.X, a.Y, b.X, b.Y, 1, color.Black, true)
 	util.Circle(screen, a.X, a.Y, 2, color.Gray{127}, color.Black, 1)
 	util.Circle(screen, b.X, b.Y, 2, color.Gray{127}, color.Black, 1)
@@ -142,8 +143,11 @@ func (g *game) Update() error {
 	}
 	start, end := g.path.start, g.path.end
 	for _, v := range g.vehicles {
+		// p5 draws the prediction before moving and the vehicle before wrapping.
+		v.predictionStart = *v.position
 		v.follow(g.path)
 		v.update()
+		v.drawPosition = *v.position
 		if v.position.X > end.X+v.radius {
 			v.position.X = start.X - v.radius
 			v.position.Y += start.Y - end.Y
@@ -155,10 +159,12 @@ func (g *game) Update() error {
 func (g *game) Draw(screen *ebiten.Image) {
 	screen.Fill(color.White)
 	g.path.show(screen)
-	for _, v := range g.vehicles {
-		if g.debug {
+	if g.debug {
+		for _, v := range g.vehicles {
 			v.showPrediction(screen)
 		}
+	}
+	for _, v := range g.vehicles {
 		v.show(screen)
 	}
 }
